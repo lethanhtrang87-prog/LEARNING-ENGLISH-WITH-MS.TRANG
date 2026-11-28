@@ -1,0 +1,55 @@
+:root{--sky:#BDE6FF;--sun:#FFD84D;--coral:#FF6F59;--mint:#5ED6A8;--ink:#17325C;--muted:#4F6788;--line:#CFE3F5}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;color:var(--ink);font:400 1.125rem/1.6 Nunito,system-ui,sans-serif;
+background:linear-gradient(#DFF3FF,#F6FBFF 22rem) fixed #F6FBFF}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0 0 .5rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:99}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;padding:.6rem 1rem;background:#fff;border-bottom:4px solid var(--sun)}
+.brand{font:800 1.25rem "Baloo 2";text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:.2rem;flex:1}
+.top nav a{padding:.25rem .7rem;border-radius:99px;text-decoration:none;font-weight:700}
+.top nav a:hover,.top nav a[aria-current]{background:var(--ink);color:#fff}
+.btn{display:inline-block;border:0;border-radius:99px;padding:.5rem 1.3rem;font:700 1rem Nunito;background:var(--c,var(--ink));color:#fff;cursor:pointer;text-decoration:none}
+.btn.go{background:var(--coral)}
+.btn[disabled]{background:#CBD7E6;color:#475974;cursor:not-allowed}
+.vi{border:2px solid var(--ink);background:#fff;border-radius:99px;font:700 1rem Nunito;padding:.2rem .8rem;cursor:pointer}
+.vi[aria-pressed=true]{background:var(--ink);color:#fff}
+main{max-width:64rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:1.5rem 1rem}
+.vn{display:block;color:var(--muted);font-size:.95em}
+body.no-vi .vn{display:none}
+.hero{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;background:var(--sky);border-radius:28px;padding:1.5rem 2rem;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;max-width:13ch}
+.hero p{margin:0 0 1rem;max-width:40ch}
+.hero svg{width:min(15rem,38vw);height:auto}
+.cloud{position:absolute;font-size:3rem;opacity:.9;pointer-events:none}
+.stats{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 0}
+.chip{background:#fff;border:2px solid var(--line);border-radius:99px;padding:.2rem .9rem;font-weight:700}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:1.5rem}
+.card{display:block;background:var(--c);color:#fff;border-radius:24px;padding:1.2rem;text-decoration:none;min-height:11rem}
+.card .big{font-size:3rem;line-height:1}
+.card h2{font-size:1.7rem;margin-top:.4rem}
+.card .vn{color:#fff;opacity:.95}
+.shields{display:flex;gap:.2rem;margin-top:.5rem;font-size:1.2rem}
+.shields .off{filter:grayscale(1);opacity:.35}
+.part{display:flex;gap:1rem;align-items:center;justify-content:space-between;background:#fff;border:2px solid var(--line);border-left:12px solid var(--c);border-radius:16px;padding:.8rem 1rem;margin:.8rem 0}
+.part h3{font-size:1.2rem;margin:0}
+.skill-head{color:var(--c)}
+.back{display:inline-block;margin-bottom:1rem;font-weight:700}
+.note{background:#fff;border:2px dashed #9CC4E8;border-radius:16px;padding:.8rem 1rem;margin-top:1.5rem}
+.path{counter-reset:s;list-style:none;padding:0}
+.path li{margin:.8rem 0}
+.path a{display:flex;gap:1rem;align-items:center;background:#fff;border-radius:18px;border:2px solid var(--line);padding:.8rem 1rem;text-decoration:none}
+.path .ico{width:3rem;height:3rem;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:1.5rem}
+/* Màn chào mở đầu */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:1rem;
+background:radial-gradient(circle at 50% 30%,#fff7c2,#9ED8FF 70%)}
+#splash h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;max-width:14ch;margin:1rem auto}
+#splash svg{width:min(14rem,50vw);height:auto}
+#splash .btn{font-size:1.25rem;padding:.7rem 2rem}
+@media(max-width:40rem){.hero{grid-template-columns:1fr;padding:1.2rem}.hero svg{margin:0 auto}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-4px)}
+#splash svg{animation:fly 2.4s ease-in-out infinite alternate}@keyframes fly{to{transform:translateY(-12px) rotate(-3deg)}}}
